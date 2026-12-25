@@ -5,8 +5,6 @@ import com.plotsquared.holoplots.config.Configuration;
 import com.plotsquared.holoplots.listener.ChunkListener;
 import com.plotsquared.holoplots.listener.PlotSquaredListener;
 import com.plotsquared.holoplots.provider.BukkitHologramProviderResolver;
-import com.plotsquared.holoplots.provider.impl.DecentHologramsProvider;
-import com.plotsquared.holoplots.provider.impl.HolographicDisplaysProvider;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
@@ -33,7 +31,7 @@ public class HoloPlotsPlugin extends JavaPlugin {
         Configuration.save(new File(getDataFolder(), "settings.yml"), Configuration.class);
         Configuration.deserializeSkullTextures(this.getLogger());
 
-        final HoloPlots holoPlots = new DefaultHoloPlots(this, new BukkitHologramProviderResolver(this));
+        final HoloPlots holoPlots = new DefaultHoloPlots(this, new BukkitHologramProviderResolver());
 
         getLogger().info("Using " + holoPlots.provider().getName() + " as the hologram provider");
 
@@ -43,12 +41,7 @@ public class HoloPlotsPlugin extends JavaPlugin {
         // Enable metrics
         new Metrics(this, BSTATS_ID).addCustomChart(new SimplePie(
                 "hologram_provider",
-                () -> {
-                    if (holoPlots.provider() instanceof DecentHologramsProvider || holoPlots.provider() instanceof HolographicDisplaysProvider) {
-                        return holoPlots.provider().getName();
-                    }
-                    return null;
-                }
+                () -> holoPlots.provider().getName()
         ));
     }
 
