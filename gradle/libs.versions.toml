@@ -2,6 +2,7 @@
 # Plugins
 worldedit = "7.3.0"
 decentholograms = "2.10.1"
+fancyholograms = "2.10.0"
 paperlib = "1.0.8"
 
 # Gradle plugins
@@ -13,6 +14,7 @@ minotaur = "2.10.0"
 # Plugins
 worldedit = { group = "com.sk89q.worldedit", name = "worldedit-bukkit", version.ref = "worldedit" }
 decentholograms = { group = "com.github.DecentSoftware-eu.DecentHolograms", name = "decentholograms", version.ref = "decentholograms" }
+fancyholograms = { group = "de.oliver", name = "FancyHolograms", version.ref = "fancyholograms" }
 paperlib = { group = "io.papermc", name = "paperlib", version.ref = "paperlib" }
 
 [plugins]
