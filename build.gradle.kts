@@ -48,7 +48,6 @@ dependencies {
     implementation(platform("com.intellectualsites.bom:bom-newest:1.56"))
     compileOnly("com.intellectualsites.plotsquared:plotsquared-bukkit")
     compileOnly("io.papermc.paper:paper-api")
-    compileOnly(libs.holographicdisplays)
     compileOnly(libs.decentholograms)
     compileOnly(libs.worldedit)
     implementation(libs.paperlib)
@@ -63,9 +62,8 @@ bukkit {
     apiVersion = "1.19"
     description = "Holographic Plot signs"
     version = rootProject.version.toString()
-    depend = listOf("PlotSquared")
-    softDepend = listOf("DecentHolograms", "HolographicDisplays")
-    website = "https://www.spigotmc.org/resources/4880/"
+    depend = listOf("PlotSquared", "DecentHolograms")
+    website = "https://modrinth.com/plugin/holoplots"
 }
 
 tasks.named<ShadowJar>("shadowJar") {
@@ -81,7 +79,7 @@ tasks.named("build").configure {
     dependsOn("shadowJar")
 }
 
-val supportedVersions = listOf("1.20.1", "1.20.2", "1.21.11", "26.1.2", "26.2")
+val supportedVersions = listOf("1.20.1", "1.20.2", "1.21.11", "26.1.2", "26.2", "26.3")
 
 modrinth {
     token.set(System.getenv("MODRINTH_TOKEN"))
@@ -91,7 +89,7 @@ modrinth {
     versionType.set("release")
     uploadFile.set(file("build/libs/${rootProject.name}-${project.version}.jar"))
     gameVersions.addAll(supportedVersions)
-    loaders.addAll(listOf("paper", "purpur", "spigot"))
+    loaders.addAll(listOf("paper", "spigot"))
     syncBodyFrom.set(rootProject.file("README.md").readText())
     changelog.set("The changelog is available on GitHub: https://github" +
             ".com/IntellectualSites/HoloPlots/releases/tag/${project.version}")

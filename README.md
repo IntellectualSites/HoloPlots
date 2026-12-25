@@ -1,26 +1,46 @@
 # HoloPlots
-This is an official PlotSquared addon which creates holograms by the sign location for plots and, if configured, a player head above it. If you only want to have Holograms, you will need to disable signs in the PlotSquared configuration.
+[![Join us on Discord](https://img.shields.io/discord/268444645527126017.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/intellectualsites)
+[![bStats Servers](https://img.shields.io/bstats/servers/6402)](https://bstats.org/plugin/bukkit/HoloPlots/6402)
 
-## Installation
+## What is HoloPlots?
 
-### Download HoloPlots
+HoloPlots is an official PlotSquared addon that shows a hologram at the sign location of every claimed plot. If configured, the head of the plot owner floats above it.
 
-The download is available at [Modrinth](https://modrinth.com/mod/holoplots).
+![A plot hologram with the owner's head above it](https://i.imgur.com/g9wr5Vi.png)
 
-This addon requires PlotSquared and HolograhpicDisplays or DecentHolograms to be installed. You can get them below:
+## Requirements
 
-- [PlotSquared](https://www.spigotmc.org/resources/77506/)
-- [HolographicDisplays](https://dev.bukkit.org/projects/holographic-displays/files)
-- [DecentHolograms](https://www.spigotmc.org/resources/96927)
+- A Paper or Spigot server on 1.20.1 or newer
+- [PlotSquared](https://www.spigotmc.org/resources/77506/) 7.1.0 or newer
+- [DecentHolograms](https://modrinth.com/plugin/decentholograms) 2.0.3 or newer. HolographicDisplays is no longer supported.
 
 ## Configuration
 
-By default, the holograms will contain the text which is by default on the plot signs.
-The line content, offset and placeholder skulls for special plots may be configured.
+By default, the holograms show the same text as the plot signs. You can change this in `plugins/HoloPlots/settings.yml`:
 
-## Preview
+| Option | Description | Default |
+|---|---|---|
+| `spawn-player-head` | Show the head of the plot owner above the hologram | `true` |
+| `use-resolvable-player-profiles` | Let the client load the head texture instead of the server, requires Paper 1.21.7 or newer | `true` |
+| `lines` | The lines of the hologram, either keys from the PlotSquared message file or MiniMessage text. Supports `<id>` and `<owner>`. | The plot sign text |
+| `offset` | Height of the hologram above the sign location, in blocks | `3` |
+| `skull-server-owned` | Head shown on server plots, as a Base64 texture value or texture URL | None |
+| `skull-everyone-owned` | Head shown on plots owned by everyone (`*`), as a Base64 texture value or texture URL | None |
 
-![](https://i.imgur.com/g9wr5Vi.png)
+If you only want holograms, disable the plot signs by setting `plot.create_signs` to `false` for your plot world in the PlotSquared `worlds.yml`.
 
-Support is available on [discord](https://discord.gg/intellectualsites) server. If you encounter an issue or want to add a feature,
-you are welcome to open an issue or raise a pull request.
+## Support
+
+If you have any questions or need help with something, please join our Discord server:
+
+[![Join us on Discord](https://discordapp.com/api/guilds/268444645527126017/widget.png?style=banner2)](https://discord.gg/intellectualsites)
+
+## Downloads
+
+Releases are available on [Modrinth](https://modrinth.com/plugin/holoplots).
+
+## Contributing
+
+Found a bug or want to suggest a feature? Open an issue on the [issue tracker](https://github.com/IntellectualSites/HoloPlots/issues). Pull requests are welcome.
+
+Building HoloPlots requires Java 21. Run `./gradlew build`, the plugin is then located in `build/libs`.
