@@ -132,8 +132,12 @@ public class DefaultHoloPlots implements HoloPlots {
         // if supported, let the client resolve the texture
         if (Configuration.USE_RESOLVABLE_PLAYER_PROFILES && PAPER &&
                 (version[0] >= 26 || version[1] > 21 || (version[1] == 21 && version[2] >= 7))) {
+            // A profile is only resolved if it contains either the name or the uuid. With both it's considered complete and the
+            // default skin is shown. The name is preferred, as the uuid is unknown to Mojang on offline mode servers.
             // noinspection UnstableApiUsage - experimental but recommended by Paper team (and only way to do this),PatternValidation
-            skull.setData(DataComponentTypes.PROFILE, ResolvableProfile.resolvableProfile().uuid(ownerUuid).name(username));
+            skull.setData(DataComponentTypes.PROFILE, username != null
+                    ? ResolvableProfile.resolvableProfile().name(username)
+                    : ResolvableProfile.resolvableProfile().uuid(ownerUuid));
             return skull;
         }
 

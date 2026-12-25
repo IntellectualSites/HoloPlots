@@ -42,6 +42,12 @@ repositories {
             includeGroup(libs.decentholograms.get().group)
         }
     }
+    maven {
+        url = uri("https://repo.fancyinnovations.com/releases")
+        content {
+            includeGroup(libs.fancyholograms.get().group)
+        }
+    }
 }
 
 dependencies {
@@ -49,6 +55,7 @@ dependencies {
     compileOnly("com.intellectualsites.plotsquared:plotsquared-bukkit")
     compileOnly("io.papermc.paper:paper-api")
     compileOnly(libs.decentholograms)
+    compileOnly(libs.fancyholograms)
     compileOnly(libs.worldedit)
     implementation(libs.paperlib)
     implementation("org.bstats:bstats-bukkit")
@@ -62,7 +69,8 @@ bukkit {
     apiVersion = "1.19"
     description = "Holographic Plot signs"
     version = rootProject.version.toString()
-    depend = listOf("PlotSquared", "DecentHolograms")
+    depend = listOf("PlotSquared")
+    softDepend = listOf("DecentHolograms", "FancyHolograms")
     website = "https://modrinth.com/plugin/holoplots"
 }
 

@@ -12,7 +12,11 @@ HoloPlots is an official PlotSquared addon that shows a hologram at the sign loc
 
 - A Paper or Spigot server on 1.20.1 or newer
 - [PlotSquared](https://www.spigotmc.org/resources/77506/) 7.1.0 or newer
-- [DecentHolograms](https://modrinth.com/plugin/decentholograms) 2.0.3 or newer. HolographicDisplays is no longer supported.
+- One of the following hologram plugins. If both are installed, DecentHolograms is used.
+  - [DecentHolograms](https://modrinth.com/plugin/decentholograms) 2.0.3 or newer
+  - [FancyHolograms](https://modrinth.com/plugin/fancyholograms) 2.2.0 or newer, requires Paper. The 3.x snapshots are not supported yet.
+
+HolographicDisplays is no longer supported.
 
 ## Configuration
 
