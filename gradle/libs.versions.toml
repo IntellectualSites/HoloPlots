@@ -1,9 +1,16 @@
 [versions]
+# Paper
+paper = "1.21.8-R0.1-20250906.215025-55"
+
 # Plugins
+plotsquared = "7.5.12"
 worldedit = "7.3.0"
 decentholograms = "2.10.1"
 fancyholograms = "2.10.0"
 paperlib = "1.0.8"
+
+# Third party
+bstats = "3.2.1"
 
 # Gradle plugins
 shadow = "9.6.1"
@@ -11,11 +18,19 @@ bukkityml = "0.6.0"
 minotaur = "2.10.0"
 
 [libraries]
+# Paper
+paper = { group = "io.papermc.paper", name = "paper-api", version.ref = "paper" }
+
 # Plugins
+plotsquaredBukkit = { group = "com.intellectualsites.plotsquared", name = "plotsquared-bukkit", version.ref = "plotsquared" }
 worldedit = { group = "com.sk89q.worldedit", name = "worldedit-bukkit", version.ref = "worldedit" }
 decentholograms = { group = "com.github.DecentSoftware-eu.DecentHolograms", name = "decentholograms", version.ref = "decentholograms" }
 fancyholograms = { group = "de.oliver", name = "FancyHolograms", version.ref = "fancyholograms" }
 paperlib = { group = "io.papermc", name = "paperlib", version.ref = "paperlib" }
+
+# Third party
+bstatsBukkit = { group = "org.bstats", name = "bstats-bukkit", version.ref = "bstats" }
+bstatsBase = { group = "org.bstats", name = "bstats-base", version.ref = "bstats" }
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }

@@ -51,15 +51,14 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("com.intellectualsites.bom:bom-newest:1.56"))
-    compileOnly("com.intellectualsites.plotsquared:plotsquared-bukkit")
-    compileOnly("io.papermc.paper:paper-api")
+    compileOnly(libs.plotsquaredBukkit)
+    compileOnly(libs.paper)
     compileOnly(libs.decentholograms)
     compileOnly(libs.fancyholograms)
     compileOnly(libs.worldedit)
     implementation(libs.paperlib)
-    implementation("org.bstats:bstats-bukkit")
-    implementation("org.bstats:bstats-base")
+    implementation(libs.bstatsBukkit)
+    implementation(libs.bstatsBase)
 }
 
 bukkit {
