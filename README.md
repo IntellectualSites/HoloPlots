@@ -14,7 +14,7 @@ Releases are available on [Modrinth](https://modrinth.com/plugin/holoplots).
 
 ## Requirements
 
-- A Paper or Spigot server on 1.20.1 or newer
+- A Paper or Spigot server on 1.20.1, 1.20.2, 1.21.11, or 26.1.2 and newer
 - [PlotSquared](https://www.spigotmc.org/resources/77506/) 7.1.0 or newer
 - One of the following hologram plugins. If both are installed, DecentHolograms is used.
   - [DecentHolograms](https://modrinth.com/plugin/decentholograms) 2.0.3 or newer

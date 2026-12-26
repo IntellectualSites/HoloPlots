@@ -29,7 +29,7 @@ configurations.all {
     attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 21)
 }
 
-version = "8.0.0"
+version = "8.0.1-SNAPSHOT"
 
 repositories {
     mavenCentral()
