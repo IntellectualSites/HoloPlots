@@ -8,6 +8,10 @@ HoloPlots is an official PlotSquared addon that shows a hologram at the sign loc
 
 ![A plot hologram with the owner's head above it](https://i.imgur.com/g9wr5Vi.png)
 
+## Downloads
+
+Releases are available on [Modrinth](https://modrinth.com/plugin/holoplots).
+
 ## Requirements
 
 - A Paper or Spigot server on 1.20.1 or newer
@@ -38,10 +42,6 @@ If you only want holograms, disable the plot signs by setting `plot.create_signs
 If you have any questions or need help with something, please join our Discord server:
 
 [![Join us on Discord](https://discordapp.com/api/guilds/268444645527126017/widget.png?style=banner2)](https://discord.gg/intellectualsites)
-
-## Downloads
-
-Releases are available on [Modrinth](https://modrinth.com/plugin/holoplots).
 
 ## Contributing
 
