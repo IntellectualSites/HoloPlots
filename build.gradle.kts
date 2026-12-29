@@ -98,6 +98,6 @@ modrinth {
     gameVersions.addAll(supportedVersions)
     loaders.addAll(listOf("paper", "spigot"))
     syncBodyFrom.set(rootProject.file("README.md").readText())
-    changelog.set("The changelog is available on GitHub: https://github" +
-            ".com/IntellectualSites/HoloPlots/releases/tag/${project.version}")
+    changelog.set(System.getenv("RELEASE_CHANGELOG")
+            ?: "The changelog is available on GitHub: https://github.com/IntellectualSites/HoloPlots/releases/tag/${project.version}")
 }
