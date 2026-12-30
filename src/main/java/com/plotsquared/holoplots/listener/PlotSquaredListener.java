@@ -13,6 +13,7 @@ import com.plotsquared.core.events.post.PostPlotMergeEvent;
 import com.plotsquared.core.events.post.PostPlotUnlinkEvent;
 import com.plotsquared.core.plot.Plot;
 import com.plotsquared.core.plot.flag.implementations.ServerPlotFlag;
+import com.plotsquared.core.plot.world.SinglePlotArea;
 import com.plotsquared.core.util.task.TaskManager;
 import com.plotsquared.core.util.task.TaskTime;
 import com.plotsquared.holoplots.HoloPlots;
@@ -59,6 +60,10 @@ public class PlotSquaredListener {
 
     @Subscribe
     public void onPlotDelete(PostPlotDeleteEvent event) {
+        // Single plots never have a hologram
+        if (event.getPlot().getArea() instanceof SinglePlotArea) {
+            return;
+        }
         if (!this.holoPlots.provider().removeHologram(event.getPlot())) {
             this.holoPlots.logger().warning("Failed to remove hologram for " + event.getPlot().getId() + " (Already removed?)");
         }
