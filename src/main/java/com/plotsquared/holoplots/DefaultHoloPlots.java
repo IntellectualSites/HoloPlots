@@ -11,6 +11,7 @@ import com.plotsquared.core.database.DBFunc;
 import com.plotsquared.core.location.Location;
 import com.plotsquared.core.plot.Plot;
 import com.plotsquared.core.plot.PlotArea;
+import com.plotsquared.core.plot.world.SinglePlotArea;
 import com.plotsquared.core.util.task.TaskManager;
 import com.plotsquared.holoplots.config.Configuration;
 import com.plotsquared.holoplots.provider.HologramProvider;
@@ -175,7 +176,8 @@ public class DefaultHoloPlots implements HoloPlots {
             return;
         }
         final PlotArea area = plot.getArea();
-        if (area == null) {
+        // Single plots are entire worlds without a sign, so there is no place for a hologram
+        if (area == null || area instanceof SinglePlotArea) {
             return;
         }
         final Location signLocation = area.getPlotManager().getSignLoc(plot);
