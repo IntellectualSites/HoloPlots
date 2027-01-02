@@ -40,6 +40,7 @@ repositories {
         url = uri("https://jitpack.io")
         content {
             includeGroup(libs.decentholograms.get().group)
+            includeGroup(libs.cmi.get().group)
         }
     }
     maven {
@@ -55,6 +56,8 @@ dependencies {
     compileOnly(libs.paper)
     compileOnly(libs.decentholograms)
     compileOnly(libs.fancyholograms)
+    compileOnly(libs.cmi) { isTransitive = false }
+    compileOnly(libs.cmilib) { isTransitive = false }
     compileOnly(libs.worldedit)
     implementation(libs.paperlib)
     implementation(libs.bstatsBukkit)
@@ -69,7 +72,7 @@ bukkit {
     description = "Holographic Plot signs"
     version = rootProject.version.toString()
     depend = listOf("PlotSquared")
-    softDepend = listOf("DecentHolograms", "FancyHolograms")
+    softDepend = listOf("DecentHolograms", "FancyHolograms", "CMI")
     website = "https://modrinth.com/plugin/holoplots"
 }
 

@@ -16,9 +16,10 @@ Releases are available on [Modrinth](https://modrinth.com/plugin/holoplots).
 
 - A Paper or Spigot server on 1.20.1, 1.20.2, 1.21.11, or 26.1.2 and newer
 - [PlotSquared](https://www.spigotmc.org/resources/77506/) 7.1.0 or newer
-- One of the following hologram plugins. If both are installed, DecentHolograms is used.
+- One of the following hologram plugins. If several are installed, the first one in this list is used.
   - [DecentHolograms](https://modrinth.com/plugin/decentholograms) 2.0.3 or newer
   - [FancyHolograms](https://modrinth.com/plugin/fancyholograms) 2.2.0 or newer, requires Paper. The 3.x snapshots are not supported yet.
+  - [CMI](https://www.zrips.net/cmi/) 9.8.6.4 or newer, requires its hologram module to be enabled
 
 HolographicDisplays is no longer supported.
 
